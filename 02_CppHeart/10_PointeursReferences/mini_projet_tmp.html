@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>mini_projet.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="">=================================================</h1>
+<h1 id="mini-projet--liste-cha%C3%AEn%C3%A9e-bas-niveau"><strong>MINI-PROJET — LISTE CHAÎNÉE BAS NIVEAU</strong></h1>
+<h1 id="">=================================================</h1>
+<p>Objectif : manipuler explicitement la mémoire, anticiper RAII et smart pointers.</p>
+<hr>
+<h1 id="1-sp%C3%A9cification"><strong>1. Spécification</strong></h1>
+<p>Créer une structure :</p>
+<pre class="hljs"><code><div><span class="hljs-class"><span class="hljs-keyword">struct</span> <span class="hljs-title">Node</span> {</span>
+    <span class="hljs-keyword">int</span> value;
+    Node* next;
+};
+</div></code></pre>
+<p>Implémenter les fonctions :</p>
+<pre class="hljs"><code><div><span class="hljs-function">Node* <span class="hljs-title">push_front</span><span class="hljs-params">(Node* head, <span class="hljs-keyword">int</span> value)</span></span>;
+<span class="hljs-function">Node* <span class="hljs-title">push_back</span><span class="hljs-params">(Node* head, <span class="hljs-keyword">int</span> value)</span></span>;
+<span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">print</span><span class="hljs-params">(<span class="hljs-keyword">const</span> Node* head)</span></span>;
+<span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">destroy</span><span class="hljs-params">(Node* head)</span></span>;
+<span class="hljs-function">Node* <span class="hljs-title">find</span><span class="hljs-params">(Node* head, <span class="hljs-keyword">int</span> target)</span></span>;
+</div></code></pre>
+<hr>
+<h1 id="2-contraintes-professionnelles"><strong>2. Contraintes professionnelles</strong></h1>
+<ul>
+<li>gestion correcte de l’ownership ;</li>
+<li>pas de memory leak ;</li>
+<li>pas d'accès invalide ;</li>
+<li><code>destroy</code> doit libérer toute la liste ;</li>
+<li>API simple, documentée par invariants.</li>
+</ul>
+<hr>
+<h1 id="3-attendus-p%C3%A9dagogiques"><strong>3. Attendus pédagogiques</strong></h1>
+<p>Ce mini-projet te force à :</p>
+<ul>
+<li>manipuler consciencieusement <code>new</code> et <code>delete</code> ;</li>
+<li>identifier les risques de fuites mémoire ;</li>
+<li>penser en termes de structure chaînée ;</li>
+<li>comprendre pourquoi les smart pointers (<code>unique_ptr</code>, <code>shared_ptr</code>) existent.</li>
+</ul>
+<p>C'est la préparation directe au <strong>Module 11 — Move semantics</strong> et au <strong>Module 12 — RAII</strong>.</p>
+<p>Très bien — si tu as compris le premier mini-projet, l’étape suivante est de <strong>valider réellement ta maîtrise</strong> des pointeurs, de la navigation, de la gestion mémoire et de la const-correctness.</p>
+<p>Je te propose un <strong>mini-projet n°2</strong>, plus difficile, mais parfaitement adapté pour vérifier que tu as <em>vraiment</em> assimilé les notions du Module 10.</p>
+<p>Il reste entièrement dans le domaine des <strong>structures chaînées</strong>, mais introduit :</p>
+<ul>
+<li>des opérations plus fines,</li>
+<li>des cas limites,</li>
+<li>la nécessité de raisonner en termes d’ownership,</li>
+<li>la maîtrise de la gestion mémoire manuelle.</li>
+</ul>
+<h1 id="">===============================</h1>
+<h1 id="%F0%9F%9A%80-nouvelles-fonctions-%C3%A0-impl%C3%A9menter">🚀 <strong>Nouvelles fonctions à implémenter</strong></h1>
+<p>Chacune a été choisie spécialement pour tester une compétence précise.</p>
+<hr>
+<h1 id="">=====================================</h1>
+<h1 id="1-insertafternode-head-int-target-int-value"><em><em>1. insert_after(Node</em> head, int target, int value)</em>*</h1>
+<h3 id="ins%C3%A9rer-un-nouveau-n%C5%93ud-juste-apr%C3%A8s-le-premier-n%C5%93ud-contenant-target">Insérer un nouveau nœud <strong>juste après</strong> le premier nœud contenant <code>target</code>.</h3>
+<h3 id="sp%C3%A9cifications">Spécifications :</h3>
+<ul>
+<li>Si <code>head == nullptr</code>, la liste est vide → rien à faire.</li>
+<li>Parcourir la liste pour trouver <code>target</code>.</li>
+<li>Si trouvé → insérer derrière.</li>
+<li>Sinon → ne rien modifier.</li>
+</ul>
+<h3 id="questions-conceptuelles">Questions conceptuelles :</h3>
+<ul>
+<li>Comment pointer vers le nœud suivant <em>sans perdre</em> l’adresse ?</li>
+<li>À quel moment créer le nouveau nœud ?</li>
+<li>Comment chaîner correctement ?</li>
+</ul>
+<h3 id="comp%C3%A9tence-vis%C3%A9e">Compétence visée :</h3>
+<p><strong>Manipulation de pointeurs intermédiaires + gestion du chaînage.</strong></p>
+<hr>
+<h1 id="">=====================================</h1>
+<h1 id="2-erasenode-head-int-target-%E2%86%92-node"><em><em>2. erase(Node</em> head, int target) → Node</em>**</h1>
+<h3 id="supprimer-le-premier-%C3%A9l%C3%A9ment-contenant-target">Supprimer le premier élément contenant <code>target</code>.</h3>
+<h3 id="contraintes">Contraintes :</h3>
+<ul>
+<li>Si la liste est vide : renvoyer <code>nullptr</code>.</li>
+<li>Si <code>head</code> contient <code>target</code>, supprimer <code>head</code> et renvoyer le nouveau head.</li>
+<li>Sinon, supprimer un nœud <em>au milieu</em> ou <em>à la fin</em>.</li>
+</ul>
+<h3 id="questions-cl%C3%A9s">Questions clés :</h3>
+<ul>
+<li>Comment accéder au nœud <em>précédent</em> celui qu’on supprime ?</li>
+<li>Comment éviter les memory leaks ?</li>
+<li>Quand mettre à jour <code>head</code> ?</li>
+</ul>
+<h3 id="comp%C3%A9tence-vis%C3%A9e">Compétence visée :</h3>
+<p><strong>Modifier la structure en profondeur sans perdre de pointeurs.</strong></p>
+<hr>
+<h1 id="">=====================================</h1>
+<h1 id="3-sizeconst-node-head-%E2%86%92-stdsizet"><em><em>3. size(const Node</em> head) → std::size_t</em>*</h1>
+<h3 id="calculer-la-taille-de-la-liste">Calculer la taille de la liste.</h3>
+<p>Très simple, mais attention :</p>
+<ul>
+<li>Utiliser un pointeur <strong>const Node</strong>*,</li>
+<li>Boucler jusqu’à <code>nullptr</code>.</li>
+</ul>
+<h3 id="comp%C3%A9tence-vis%C3%A9e">Compétence visée :</h3>
+<p><strong>Parcours en lecture via const-correctness.</strong></p>
+<hr>
+<h1 id="">=====================================</h1>
+<h1 id="4-reversenode-head-%E2%86%92-node"><em><em>4. reverse(Node</em> head) → Node</em>**</h1>
+<h3 id="inverser-la-liste-cha%C3%AEn%C3%A9e-en-manipulant-les-pointeurs">Inverser la liste chaînée en manipulant les pointeurs.</h3>
+<p>Exemple :</p>
+<pre class="hljs"><code><div>1 → 2 → 3 → nullptr
+devient
+3 → 2 → 1 → nullptr
+</div></code></pre>
+<h3 id="questions-essentielles">Questions essentielles :</h3>
+<ul>
+<li>Comment inverser un chaînage ?</li>
+<li>Comment éviter de perdre l’accès aux nœuds ?</li>
+<li>Quel est le nouvel head ?</li>
+</ul>
+<h3 id="comp%C3%A9tence-vis%C3%A9e">Compétence visée :</h3>
+<p><strong>Manipulation avancée de pointeurs et logique itérative non-triviale.</strong></p>
+<hr>
+<h1 id="">=====================================</h1>
+<h1 id="5-findpreviousnode-head-int-target-%E2%86%92-node"><em><em>5. find_previous(Node</em> head, int target) → Node</em>**</h1>
+<h3 id="retourner-le-n%C5%93ud-pr%C3%A9c%C3%A9dent-celui-qui-contient-target">Retourner le nœud <strong>précédent</strong> celui qui contient <code>target</code>.</h3>
+<h3 id="cas-particuliers-%C3%A0-g%C3%A9rer">Cas particuliers à gérer :</h3>
+<ul>
+<li>Liste vide → nullptr.</li>
+<li>Target dans <code>head</code> → il n’a pas de précédent → nullptr.</li>
+<li>Target introuvable → nullptr.</li>
+</ul>
+<h3 id="comp%C3%A9tence-vis%C3%A9e">Compétence visée :</h3>
+<p>Comprendre que chaque nœud n’a pas de pointeur vers le précédent → <strong>nécessité de parcourir intelligemment</strong>.</p>
+<hr>
+<h1 id="">===============================</h1>
+<h1 id="%F0%9F%A7%A0-ce-que-ce-mini-projet-v%C3%A9rifie">🧠 <strong>Ce que ce mini-projet vérifie</strong></h1>
+<p>Si tu arrives à implémenter tout ça :</p>
+<p>✔️ tu maîtrises la manipulation de pointeurs dans un contexte réel,
+✔️ tu comprends la sémantique de <code>head</code>,
+✔️ tu sais chaîner / déchaîner correctement,
+✔️ tu gères la mémoire sans fuites,
+✔️ tu respectes la const-correctness,
+✔️ tu sais raisonner sur les cas limites,
+✔️ tu es prêt pour le Module 11 (Move semantics) et le Module 12 (RAII).</p>
+
+</body>
+</html>

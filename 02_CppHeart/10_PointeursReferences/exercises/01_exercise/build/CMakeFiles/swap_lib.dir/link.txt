@@ -1,0 +1,2 @@
+/Library/Developer/CommandLineTools/usr/bin/ar qc libswap_lib.a CMakeFiles/swap_lib.dir/src/swap.cpp.o
+/Library/Developer/CommandLineTools/usr/bin/ranlib libswap_lib.a
